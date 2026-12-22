@@ -2533,7 +2533,29 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+/// JVDesk (JV Tech fork of RustDesk): brand the app and default to the
+/// JV Tech / GIPAY self-hosted server. Defaults are only written when the
+/// option is empty, so the user can still change them in Settings.
+/// The API server intentionally stays empty.
+fn apply_jvdesk_defaults() {
+    *config::APP_NAME.write().unwrap() = "JVDesk".to_owned();
+    for (key, value) in [
+        ("custom-rendezvous-server", "2.25.233.100"),
+        ("relay-server", "2.25.233.100"),
+        ("key", "1sIXdT9pF0a0xWxIMhITRMQqPJ7NhZcMsslLLbtPlpY="),
+    ] {
+        if Config::get_option(key).is_empty() {
+            Config::set_option(key.to_owned(), value.to_owned());
+        }
+    }
+}
+
 pub fn load_custom_client() {
+    load_custom_client_inner();
+    apply_jvdesk_defaults();
+}
+
+fn load_custom_client_inner() {
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
