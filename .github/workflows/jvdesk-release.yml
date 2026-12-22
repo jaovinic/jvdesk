@@ -1,0 +1,20 @@
+name: JVDesk Release Build
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da release"
+        default: "v1.0.0-jvdesk"
+  push:
+    tags:
+      - "v*-jvdesk"
+permissions:
+  contents: write
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.tag || github.ref_name }}
+      publish-update-metadata: false
