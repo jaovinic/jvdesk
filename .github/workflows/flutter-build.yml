@@ -221,7 +221,7 @@ jobs:
       - name: JVDesk icons from res/logo.svg
         shell: bash
         run: |
-          pip3 install --quiet cairosvg pillow || pip install --quiet cairosvg pillow
+          pip3 install --quiet pillow || pip install --quiet pillow
           python3 .github/jvdesk_icons.py || python .github/jvdesk_icons.py
 
       - name: Restore bridge files
@@ -1655,7 +1655,7 @@ jobs:
       - name: JVDesk icons from res/logo.svg
         shell: bash
         run: |
-          pip3 install --quiet cairosvg pillow || pip install --quiet cairosvg pillow
+          pip3 install --quiet pillow || pip install --quiet pillow
           python3 .github/jvdesk_icons.py || python .github/jvdesk_icons.py
 
       - name: Check JNI natives are in ffi.FFI
@@ -1964,7 +1964,7 @@ jobs:
       - name: JVDesk icons from res/logo.svg
         shell: bash
         run: |
-          pip3 install --quiet cairosvg pillow || pip install --quiet cairosvg pillow
+          pip3 install --quiet pillow || pip install --quiet pillow
           python3 .github/jvdesk_icons.py || python .github/jvdesk_icons.py
 
       - name: Install flutter
@@ -2135,7 +2135,7 @@ jobs:
       - name: JVDesk icons from res/logo.svg
         shell: bash
         run: |
-          pip3 install --quiet cairosvg pillow || pip install --quiet cairosvg pillow
+          pip3 install --quiet pillow || pip install --quiet pillow
           python3 .github/jvdesk_icons.py || python .github/jvdesk_icons.py
 
       - name: Set Swap Space
