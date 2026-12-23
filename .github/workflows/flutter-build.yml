@@ -1803,6 +1803,9 @@ jobs:
           sed -i "s/org.gradle.jvmargs=-Xmx1024M/org.gradle.jvmargs=-Xmx2g/g" ./flutter/android/gradle.properties
           # temporary use debug sign config
           sed -i "s/signingConfigs.release/signingConfigs.debug/g" ./flutter/android/app/build.gradle
+          # JVDesk Android is controller-only: without the accessibility service Play Protect does not block sideloading
+          perl -0pi -e 's/\s*<service\b[^>]*android:name="\.InputService".*?<\/service>//s' ./flutter/android/app/src/main/AndroidManifest.xml
+          if grep -q BIND_ACCESSIBILITY ./flutter/android/app/src/main/AndroidManifest.xml; then echo "InputService was not removed from the manifest"; exit 1; fi
           case ${{ matrix.job.target }} in
             aarch64-linux-android)
               mkdir -p ./flutter/android/app/src/main/jniLibs/arm64-v8a
@@ -2025,6 +2028,9 @@ jobs:
           sed -i "s/org.gradle.jvmargs=-Xmx1024M/org.gradle.jvmargs=-Xmx2g/g" ./flutter/android/gradle.properties
           # temporary use debug sign config
           sed -i "s/signingConfigs.release/signingConfigs.debug/g" ./flutter/android/app/build.gradle
+          # JVDesk Android is controller-only: without the accessibility service Play Protect does not block sideloading
+          perl -0pi -e 's/\s*<service\b[^>]*android:name="\.InputService".*?<\/service>//s' ./flutter/android/app/src/main/AndroidManifest.xml
+          if grep -q BIND_ACCESSIBILITY ./flutter/android/app/src/main/AndroidManifest.xml; then echo "InputService was not removed from the manifest"; exit 1; fi
           mv ./flutter/android/app/src/main/jniLibs/arm64-v8a/liblibrustdesk.so ./flutter/android/app/src/main/jniLibs/arm64-v8a/librustdesk.so
           cp ${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so ./flutter/android/app/src/main/jniLibs/arm64-v8a/
           mv ./flutter/android/app/src/main/jniLibs/armeabi-v7a/liblibrustdesk.so ./flutter/android/app/src/main/jniLibs/armeabi-v7a/librustdesk.so
