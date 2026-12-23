@@ -1,0 +1,17 @@
+[Desktop Entry]
+Name=JVDesk
+GenericName=Remote Support
+Comment=Remote support by JV Tech
+Exec=jvdesk %u
+Icon=jvdesk
+Terminal=false
+Type=Application
+StartupNotify=true
+Categories=Network;RemoteAccess;GTK;
+Keywords=internet;linux;remote-control;remote-desktop;remote-support;jvtech;
+Actions=new-window;
+StartupWMClass=jvdesk
+X-Desktop-File-Install-Version=0.23
+[Desktop Action new-window]
+Name=Open a New Window
+Exec=jvdesk %u

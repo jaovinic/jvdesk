@@ -1,19 +1,19 @@
 [Unit]
-Description=RustDesk
+Description=JVDesk
 Requires=network.target
 After=systemd-user-sessions.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/rustdesk --service
+ExecStart=/usr/bin/jvdesk --service
 # kill --tray and --server both
-ExecStop=pkill -f "rustdesk --"
+ExecStop=pkill -f "jvdesk --"
 # below two lines do not work, have to use above one line
-#ExecStop=pkill -f "rustdesk --tray"
-#ExecStop=pkill -f "rustdesk --server"
+#ExecStop=pkill -f "jvdesk --tray"
+#ExecStop=pkill -f "jvdesk --server"
 # The stop kills --server before it can end privacy mode. Not /usr/bin: deb removes it first.
-ExecStopPost=-/usr/share/rustdesk/rustdesk --repair-privacy-mode
-PIDFile=/run/rustdesk.pid
+ExecStopPost=-/usr/share/jvdesk/jvdesk --repair-privacy-mode
+PIDFile=/run/jvdesk.pid
 KillMode=mixed
 TimeoutStopSec=30
 User=root
