@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>JVDesk — JV Tech</title><rect width="512" height="512" rx="112.64" fill="#0B1B2B"/><g transform="translate(112.64 199.52484848484846) scale(2.1721212121212123)"><path d="M30 0H44V46A22 22 0 0 1 22 68H0V54H22A8 8 0 0 0 30 46Z" fill="#FFFFFF"/><path d="M54 0H69L89.5 49.8 116.6 -16H131.6L97 68H82Z" fill="#2FD6A5"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>JVDesk</title>
+  <defs>
+    <clipPath id="screen-a">
+      <rect x="35" y="125" width="310" height="200" rx="46" transform="rotate(-45 190 225)"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#0B1E30"/>
+  <rect x="165" y="195" width="310" height="200" rx="46" transform="rotate(-45 320 295)" fill="none" stroke="#2ED3A3" stroke-width="14"/>
+  <g clip-path="url(#screen-a)">
+    <rect x="165" y="195" width="310" height="200" rx="46" transform="rotate(-45 320 295)" fill="#2ED3A3"/>
+  </g>
+  <rect x="35" y="125" width="310" height="200" rx="46" transform="rotate(-45 190 225)" fill="none" stroke="#FFFFFF" stroke-width="14"/>
+</svg>
